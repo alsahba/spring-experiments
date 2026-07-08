@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: spring-experiments
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
