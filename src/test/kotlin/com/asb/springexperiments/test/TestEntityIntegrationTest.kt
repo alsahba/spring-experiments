@@ -1,7 +1,7 @@
 package com.asb.springexperiments.test
 
 import com.asb.springexperiments.PostgresIntegrationTest
-import org.junit.jupiter.api.BeforeEach
+import org.hamcrest.Matchers.hasItem
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
@@ -10,18 +10,14 @@ import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
+import org.springframework.transaction.annotation.Transactional
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@Transactional
 class TestEntityIntegrationTest @Autowired constructor(
     private val mockMvc: MockMvc,
-    private val repository: TestEntityRepository,
 ) : PostgresIntegrationTest() {
-    @BeforeEach
-    fun setUp() {
-        repository.deleteAll()
-    }
-
     @Test
     fun `creates and lists test entities using postgresql`() {
         mockMvc.post("/api/test-entities") {
@@ -37,8 +33,16 @@ class TestEntityIntegrationTest @Autowired constructor(
         mockMvc.get("/api/test-entities")
             .andExpect {
                 status { isOk() }
-                jsonPath("$[0].id") { isNumber() }
-                jsonPath("$[0].name") { value("integration-test") }
+                jsonPath("$[*].name") { value(hasItem("integration-test")) }
+            }
+    }
+
+    @Test
+    fun `lists entities inserted by the test migration`() {
+        mockMvc.get("/api/test-entities")
+            .andExpect {
+                status { isOk() }
+                jsonPath("$[*].name") { value(hasItem("Test migration entity")) }
             }
     }
 
