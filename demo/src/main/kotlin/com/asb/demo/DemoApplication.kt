@@ -1,11 +1,11 @@
-package com.asb.springexperiments
+package com.asb.demo
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class SpringExperimentsApplication
+class DemoApplication
 
 fun main(args: Array<String>) {
-    runApplication<SpringExperimentsApplication>(*args)
+    runApplication<DemoApplication>(*args)
 }

@@ -1,4 +1,4 @@
-package com.asb.springexperiments.test
+package com.asb.demo.test
 
 import jakarta.validation.constraints.NotBlank
 import org.springframework.stereotype.Service

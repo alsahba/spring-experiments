@@ -1,6 +1,6 @@
-package com.asb.springexperiments.test
+package com.asb.demo.test
 
-import com.asb.springexperiments.PostgresIntegrationTest
+import com.asb.demo.PostgresIntegrationTest
 import org.hamcrest.Matchers.hasItem
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
