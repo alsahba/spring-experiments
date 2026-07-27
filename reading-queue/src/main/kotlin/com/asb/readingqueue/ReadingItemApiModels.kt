@@ -3,6 +3,7 @@ package com.asb.readingqueue
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
+import java.io.Serializable
 import java.time.Instant
 
 enum class ReadingStatus {
@@ -55,7 +56,7 @@ data class ReadingItemResponse(
     val notes: String?,
     val createdAt: Instant,
     val completedAt: Instant?,
-)
+) : Serializable
 
 data class ReadingItemPageResponse(
     val items: List<ReadingItemResponse>,
@@ -63,4 +64,4 @@ data class ReadingItemPageResponse(
     val size: Int,
     val totalElements: Long,
     val totalPages: Int,
-)
+) : Serializable
