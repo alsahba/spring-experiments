@@ -1,4 +1,4 @@
-package com.asb.springexperiments
+package com.asb.demo
 
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection
 import org.springframework.test.context.ActiveProfiles

@@ -1,10 +1,10 @@
-package com.asb.springexperiments
+package com.asb.demo
 
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
-class SpringExperimentsApplicationTests : PostgresIntegrationTest() {
+class DemoApplicationTests : PostgresIntegrationTest() {
 
     @Test
     fun contextLoads() {

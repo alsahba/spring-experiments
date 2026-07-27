@@ -1,4 +1,4 @@
-package com.asb.springexperiments.test
+package com.asb.demo.test
 
 import org.springframework.data.jpa.repository.JpaRepository
 
