@@ -10,10 +10,13 @@ public class Room extends BaseEntity{
 
     @Column (nullable = false)
     private String type;
+
     @Column (nullable = false)
     private String roomNumber;
+
     @Column (nullable = false)
     private Integer capacity;
+    
     @Column (nullable = false,)
     private BigDecimal pricePerNight;
 }
