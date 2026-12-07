@@ -6,7 +6,7 @@ import jakarta.persistence.Entity;
 @Getter @Setter
 public class User extends BaseEntity {
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String username;
 
     @Column(nullable = false, unique = true)
