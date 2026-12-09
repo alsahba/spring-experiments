@@ -1,29 +1,24 @@
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name="users")
 @Getter @Setter
 public class User extends BaseEntity {
 
-    @Column(nullable = false, unique = true, length = 50)
+    @NotBlank 
+    @Column(nullable = false, unique = true, length = 128)
     private String username;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Email 
+    @Column(nullable = false, unique = true, length = 128)
     private String email;
 
-    @Column(nullable = false, length = 100)
+    @NotBlank 
+    @Column(nullable = false, length = 128)
     private String password;
-
-    // no args constructor, apparently I need one
-    protected  User() {
-
-    }
-
-    // Constructor
-    public User(String username, String email, String password) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
-    }
 }
