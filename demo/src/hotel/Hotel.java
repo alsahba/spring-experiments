@@ -29,6 +29,6 @@ public class Hotel extends BaseEntity {
     private Integer starRating; // Integer instead of int, because int defaults to 0, means zero rated instead of not yet rated
 
     @OneToMany (mappedBy = "hotel") // mappedBy = "hotel" means the hotel field in the Room class is the owner of the relationship, so we don't need a join table, and we don't need to specify a join column
-    private List<Room> rooms; // One hotel can have many rooms, but a room can only belong to one hotel, so we don't need a list of hotels in the Room class
+    private List<Room> rooms = new ArrayList<>(); // One hotel can have many rooms, but a room can only belong to one hotel, so we don't need a list of hotels in the Room class
 
 }
