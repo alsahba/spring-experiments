@@ -1,0 +1,9 @@
+ services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: bookingdb
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    ports:
+      - "5432"
